@@ -158,6 +158,10 @@ benchmark updates with nobody remembering to do it. It is also the **only**
 scheduled build — the reason is credentials, and the consequence is in
 [Extending it](https://ericcames.github.io/sales.demos-docs/image-factory/extending/#known-gaps-named).
 
+GitHub switches off schedules in a public repository after 60 days without
+activity, and the monthly run does not count as activity. So the workflow's last
+step enables the workflow again, which restarts the 60 days.
+
 ```bash
 gh workflow run "Rebuild RHEL 9 CIS containerDisk"
 ```
